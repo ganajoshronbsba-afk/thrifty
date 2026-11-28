@@ -302,7 +302,7 @@ function ageFrom(d,m,y){d=+d;m=+m;y=+y;if(!d||!m||!y||y<1900)return null;var dt=
 function info(er,t,good){if(!er)return;er.textContent=t;er.style.color=good?'var(--good)':''}
 var NETERR='Could not reach the server. Check your connection and try again.';
 function startApp(user){
-  return loadData(user).then(function(d){USER=user.email;UID=user.id;S=d;S.tab=VIEWS[S.tab]?S.tab:'home';return flushSave()}).then(function(){render();window.scrollTo(0,0)});
+  return loadData(user).then(function(d){USER=user.email;UID=user.id;S=d;S.tab=VIEWS[S.tab]?S.tab:'home';return flushSave()}).then(function(){render();window.scrollTo(0,0)}).catch(function(e){alert('Debug: '+(e&&(e.message||e.details)||JSON.stringify(e)));throw e});
 }
 function doRegister(fd){
   var g=function(n){return fd.get(n)},er=$('#auth-err'),em=String(g('email')||'').trim().toLowerCase(),pw=String(g('pw')||''),pw2=String(g('pw2')||''),nm=String(g('nm')||'').trim().slice(0,40),ag=ageFrom(g('dd'),g('mm'),g('yy')),inc=parseFloat(g('inc'));
