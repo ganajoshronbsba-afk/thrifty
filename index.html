@@ -119,8 +119,8 @@ var SYMS=[{id:'SAMP',name:'Sample Index Fund',kind:'fund',start:100,vol:.008,dri
           {id:'COINX',name:'Coinx (sample crypto)',kind:'crypto',start:1000,vol:.045,drift:.0002,seed:37}];
 var LTYPES=['Pay-later','Credit card','Loan','Other'];
 /* ---- Backend settings: paste the two values from your Supabase project (see SETUP.md) ---- */
-var SUPABASE_URL='PASTE_YOUR_SUPABASE_URL_HERE';
-var SUPABASE_ANON_KEY='PASTE_YOUR_SUPABASE_ANON_KEY_HERE';
+var SUPABASE_URL='https://epmjnwqdxcviywlunpdl.supabase.co/rest/v1/';
+var SUPABASE_ANON_KEY='sb_publishable_y9kDi7-S9vZJwebBwnJzHA_QTSL6blq';
 /* ------------------------------------------------------------------------------------------- */
 var CONFIGURED=!/PASTE_/.test(SUPABASE_URL+SUPABASE_ANON_KEY);
 var sb=null;try{if(CONFIGURED&&window.supabase)sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)}catch(e){}
